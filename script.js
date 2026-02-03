@@ -42,10 +42,25 @@
     no.style.top = `${y}px`;
   });
 
-  // If someone actually clicks No, respond gently
+  // If someone actually clicks No, respond playfully but firmly
   no.addEventListener('click', () => {
-    message.textContent = "Aw, that's okay — maybe try again?";
-    no.animate([{transform:'scale(1)'},{transform:'scale(.95)'},{transform:'scale(1)'}],{duration:300});
+    // playful "scary" response with emojis
+    message.innerHTML = "<strong>No is not an option! 😈👻💀🕷️</strong";
+
+    // shake the card for a quick playful effect
+    card.animate([
+      { transform: 'translateX(0)' },
+      { transform: 'translateX(-10px)' },
+      { transform: 'translateX(10px)' },
+      { transform: 'translateX(0)' }
+    ], { duration: 500, iterations: 1, easing: 'cubic-bezier(.36,.07,.19,.97)' });
+
+    // subtle pulse on the message
+    message.animate([
+      { transform: 'scale(1)' },
+      { transform: 'scale(1.08)' },
+      { transform: 'scale(1)' }
+    ], { duration: 500, easing: 'ease-out' });
   });
 
   function triggerBurst(clickEvent) {
